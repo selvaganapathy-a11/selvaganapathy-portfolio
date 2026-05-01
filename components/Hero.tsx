@@ -48,7 +48,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="/Selvaganapathy_Resume.pdf"
+              href="/FullStack-Developer-Resume.pdf"
               download
               className="px-6 py-3 rounded-full border border-white/20 text-white hover:bg-white/10"
             >

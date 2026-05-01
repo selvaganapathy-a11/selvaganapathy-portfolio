@@ -5,27 +5,41 @@ export async function POST(req: Request) {
     const { name, email, message } = await req.json();
 
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
+      service: "gmail",
       auth: {
-        user: process.env.EMAIL_USER!,
-        pass: process.env.EMAIL_PASS!,
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
       },
     });
 
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER,
+      to: "Selvaganapathy7743@gmail.com",
+      subject: `🚀 New Project Inquiry from ${name}`,
       replyTo: email,
-      subject: `New Project Inquiry from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      text: `
+New Contact Form Submission:
+
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+      `,
     });
 
-    return Response.json({ success: true });
+    // ✅ IMPORTANT RETURN
+    return new Response(
+      JSON.stringify({ message: "Email sent successfully" }),
+      { status: 200 }
+    );
 
   } catch (error) {
-    console.error(error);
-    return Response.json({ success: false }, { status: 500 });
+    console.error("Email Error:", error);
+
+    return new Response(
+      JSON.stringify({ error: "Failed to send email" }),
+      { status: 500 }
+    );
   }
 }
